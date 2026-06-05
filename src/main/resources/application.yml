@@ -1,0 +1,109 @@
+server:
+  port: ${PORT:3001}
+
+spring:
+  application:
+    name: qn-rts-msa-product-service
+  
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/queenarts_products}
+    username: ${DB_USER:queenarts}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+  
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+  
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+    
+    elasticsearch:
+      uris: ${ELASTICSEARCH_URL:http://localhost:9200}
+  
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:queenarts}
+    password: ${RABBITMQ_PASSWORD:}
+    virtual-host: /
+    connection-timeout: 5000
+
+# Application Configuration
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    issuer: ${JWT_ISSUER:queenarts-gateway}
+  
+  services:
+    inventory:
+      url: ${INVENTORY_SERVICE_URL:http://localhost:3004}
+      timeout: 5000
+  
+  rate-limit:
+    ip: ${RATE_LIMIT_IP:100}
+    user: ${RATE_LIMIT_USER:1000}
+
+# Resilience4j
+resilience4j:
+  circuitbreaker:
+    instances:
+      inventoryService:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10000
+        permittedNumberOfCallsInHalfOpenState: 3
+  
+  retry:
+    instances:
+      inventoryService:
+        maxAttempts: 3
+        waitDuration: 1000
+        exponentialBackoffMultiplier: 2
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# Logging
+logging:
+  level:
+    com.queenarts.productservice: INFO
+    org.springframework.web: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

@@ -1,0 +1,91 @@
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# JVM crash logs
+hs_err_pid*
+replay_pid*
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+gradlew
+gradlew.bat
+
+# Maven (por compatibilidad)
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+bin/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# VS Code
+.vscode/
+
+# Mac OS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Spring Boot
+*.pid
+*.port
+
+# Application properties con datos sensibles (opcional, descomentar si es necesario)
+# src/main/resources/application-local.properties
+# src/main/resources/application-dev.properties
+# src/main/resources/application-prod.properties
+
+# Docker
+.env
+docker-compose.override.yml
+
+# Test coverage reports
+*.lcov
+htmlcov/
+.coverage
+
+# Temp files
+*.tmp
+*.swp
+*~
